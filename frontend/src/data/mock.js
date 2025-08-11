@@ -255,6 +255,14 @@ export const getReviewBySlug = (slug) => {
   return mockReviews.find(review => review.slug === slug);
 };
 
+export const getComparisonBySlug = (slug) => {
+  return mockComparisons.find(comparison => comparison.slug === slug);
+};
+
+export const getGuideBySlug = (slug) => {
+  return mockGuides.find(guide => guide.slug === slug);
+};
+
 export const getTopRatedReviews = () => {
   return mockReviews.filter(review => review.isTopRated).sort((a, b) => b.rating - a.rating);
 };
