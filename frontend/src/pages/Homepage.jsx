@@ -273,7 +273,7 @@ const Homepage = () => {
             </div>
           </TabsContent>
 
-          <TabsContent value="all" className="space-y-8">
+          <TabsContent value="all" className="space-y-8" data-content="all">
             <div className="text-center mb-12 scroll-animate">
               <h2 className="text-5xl font-black text-gradient-purple-pink mb-4">
                 📱 All AI Platforms
