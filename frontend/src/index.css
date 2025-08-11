@@ -355,11 +355,19 @@ code {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: fit-content;
 }
 
 .btn-premium:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.02);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px hsl(var(--neon-purple) / 0.6);
+}
+
+.btn-premium:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .btn-premium::before {
@@ -375,6 +383,34 @@ code {
 
 .btn-premium:hover::before {
   left: 100%;
+}
+
+/* Button pulse animation */
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, hsl(var(--neon-purple)) 0%, hsl(var(--neon-cyan)) 100%);
+  border-radius: 14px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-premium:hover::after {
+  opacity: 0.3;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.1;
+  }
 }
 
 /* Typography improvements */
