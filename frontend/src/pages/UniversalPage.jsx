@@ -87,9 +87,9 @@ const UniversalPage = () => {
 
   // Render based on page type
   if (pageType === 'review') {
-    // Redirect to ReviewPage component for full reviews
-    window.location.href = `/${slug}`;
-    return null;
+    // Import and render ReviewPage component directly
+    const ReviewPage = require('./ReviewPage').default;
+    return <ReviewPage />;
   }
 
   const getIcon = (type) => {
