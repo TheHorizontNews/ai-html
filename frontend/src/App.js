@@ -66,15 +66,14 @@ function App() {
         <main className="flex-1 pt-16">
           <Routes>
             <Route path="/" element={<Homepage />} />
-            <Route path="/:slug" element={<ReviewPage />} />
             
-            {/* Comparison Routes */}
+            {/* Specific Comparison Routes - Must come before /:slug */}
             <Route path="/lovescape-vs-replika" element={<ComparisonPage />} />
             <Route path="/crushon-ai-vs-janitorai" element={<ComparisonPage />} />
             <Route path="/lovescape-vs-crushon-ai" element={<ComparisonPage />} />
             <Route path="/lovescape-vs-candy-ai" element={<ComparisonPage />} />
             
-            {/* Guide Routes */}
+            {/* Specific Guide Routes - Must come before /:slug */}
             <Route path="/best-ai-girlfriend-apps" element={<GuidePage />} />
             <Route path="/how-to-create-an-ai-girlfriend" element={<GuidePage />} />
             <Route path="/ai-girlfriend-roleplay-guide" element={<GuidePage />} />
@@ -87,6 +86,9 @@ function App() {
             <Route path="/about" element={<Homepage />} />
             <Route path="/category/:category" element={<Homepage />} />
             <Route path="/tag/:tag" element={<Homepage />} />
+            
+            {/* Generic slug route - Must be last */}
+            <Route path="/:slug" element={<ReviewPage />} />
           </Routes>
         </main>
         <Footer />
