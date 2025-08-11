@@ -9,7 +9,7 @@ import {
   NavigationMenuTrigger
 } from './ui/navigation-menu';
 import { mockReviews, mockComparisons } from '../data/mock';
-import { Moon, Sun, Search, Menu, X, Sparkles } from 'lucide-react';
+import { Moon, Sun, Search, Menu, X, Sparkles, ArrowRight } from 'lucide-react';
 
 const Navbar = ({ darkMode, toggleDarkMode }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
