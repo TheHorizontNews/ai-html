@@ -17,7 +17,6 @@ code {
 }
 
 
-
 @layer base {
   :root {
         --background: 0 0% 100%;
@@ -45,6 +44,8 @@ code {
         --chart-4: 43 74% 66%;
         --chart-5: 27 87% 67%;
         --radius: 0.5rem;
+        --neon-green: 57 91% 59%;
+        --electric-blue: 212 100% 48%;
     }
   .dark {
         --background: 0 0% 3.9%;
@@ -71,10 +72,10 @@ code {
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
+        --neon-green: 57 91% 59%;
+        --electric-blue: 212 100% 48%;
     }
 }
-
-
 
 @layer base {
   * {
@@ -83,4 +84,94 @@ code {
   body {
     @apply bg-background text-foreground;
     }
+}
+
+@layer utilities {
+  .text-neon-green {
+    color: hsl(var(--neon-green));
+  }
+  .text-electric-blue {
+    color: hsl(var(--electric-blue));
+  }
+  .bg-neon-green {
+    background-color: hsl(var(--neon-green));
+  }
+  .bg-electric-blue {
+    background-color: hsl(var(--electric-blue));
+  }
+  .border-neon-green {
+    border-color: hsl(var(--neon-green));
+  }
+  .border-electric-blue {
+    border-color: hsl(var(--electric-blue));
+  }
+  .hover\:bg-neon-green:hover {
+    background-color: hsl(var(--neon-green));
+  }
+  .hover\:bg-electric-blue:hover {
+    background-color: hsl(var(--electric-blue));
+  }
+  .hover\:text-neon-green:hover {
+    color: hsl(var(--neon-green));
+  }
+  .hover\:text-electric-blue:hover {
+    color: hsl(var(--electric-blue));
+  }
+  .hover\:border-neon-green:hover {
+    border-color: hsl(var(--neon-green));
+  }
+  .hover\:border-electric-blue:hover {
+    border-color: hsl(var(--electric-blue));
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neon-green;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(var(--neon-green));
+  }
+  50% {
+    box-shadow: 0 0 20px hsl(var(--neon-green)), 0 0 30px hsl(var(--electric-blue));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
