@@ -95,10 +95,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                             <span className="text-sm font-semibold text-white group-hover:text-neon-purple transition-colors">NSFW Platforms</span>
                             <p className="text-xs text-white/60 mt-1">Adult content</p>
                           </Link>
-                          <Link to="/reviews" className="block p-3 rounded-lg hover:bg-white/5 transition-all duration-300 mt-4 border-t border-white/10 pt-4">
+                          <Link to="/reviews" className="block p-3 rounded-lg hover:bg-white/5 transition-all duration-300 mt-4 border-t border-white/10 pt-4 group">
                             <span className="text-sm font-bold text-gradient-neon flex items-center">
                               View All Reviews 
-                              <span className="ml-2">→</span>
+                              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </span>
                           </Link>
                         </div>
