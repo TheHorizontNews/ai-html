@@ -129,10 +129,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                           <p className="text-xs text-white/60 mt-1">Head-to-head analysis</p>
                         </Link>
                       ))}
-                      <Link to="/comparisons" className="block p-3 rounded-lg hover:bg-white/5 transition-all duration-300 mt-2 border-t border-white/10 pt-4">
+                      <Link to="/comparisons" className="block p-3 rounded-lg hover:bg-white/5 transition-all duration-300 mt-2 border-t border-white/10 pt-4 group">
                         <span className="text-sm font-bold text-gradient-neon flex items-center">
                           View All Comparisons 
-                          <span className="ml-2">→</span>
+                          <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </Link>
                     </div>
