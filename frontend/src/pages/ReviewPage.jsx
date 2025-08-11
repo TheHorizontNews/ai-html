@@ -450,15 +450,23 @@ const ReviewPage = () => {
               Visit their official website to explore the platform and start your journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <button className="btn-premium text-lg px-10 py-4">
-                <ExternalLink className="w-5 h-5 mr-3" />
-                Visit {review.name}
-              </button>
+              <a 
+                href="https://lovescape.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <button className="btn-premium text-lg px-10 py-4 group">
+                  <ExternalLink className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
+                  Visit {review.name}
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </a>
               <Link to="/comparisons">
-                <Button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan">
-                  <ArrowRight className="w-5 h-5 mr-3" />
+                <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan group">
+                  <ArrowRight className="w-5 h-5 mr-3 group-hover:rotate-90 transition-transform" />
                   Compare Alternatives
-                </Button>
+                </button>
               </Link>
             </div>
           </CardContent>
