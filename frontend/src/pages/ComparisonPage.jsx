@@ -18,7 +18,7 @@ import {
 
 const ComparisonPage = () => {
   const { slug } = useParams();
-  const comparison = mockComparisons.find(c => c.slug === slug);
+  const comparison = getComparisonBySlug(slug);
   
   if (!comparison) {
     return (
