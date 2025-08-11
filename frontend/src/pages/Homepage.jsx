@@ -306,26 +306,34 @@ const Homepage = () => {
               <Link
                 key={category.id}
                 to={`/category/${category.id}`}
-                className="group p-8 bg-dark-bg-secondary/50 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-neon-purple/50 transition-all duration-500 hover-glow-purple hover:scale-105 scroll-animate"
+                className="group p-8 bg-dark-bg-secondary/50 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-neon-purple/50 transition-all duration-500 hover-glow-purple hover:scale-105 scroll-animate relative overflow-hidden"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-16 h-16 bg-gradient-purple-cyan rounded-2xl flex items-center justify-center glow-purple group-hover:glow-cyan transition-all duration-300">
-                    <Heart className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="text-right">
-                    <div className="text-3xl font-black text-gradient-cyan-pink">
-                      {category.count}
+                {/* Animated background gradient */}
+                <div className="absolute inset-0 bg-gradient-to-br from-neon-purple/5 via-transparent to-neon-cyan/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-16 h-16 bg-gradient-purple-cyan rounded-2xl flex items-center justify-center glow-purple group-hover:glow-cyan transition-all duration-300 group-hover:rotate-12">
+                      <Heart className="w-8 h-8 text-white" />
                     </div>
-                    <div className="text-sm text-white/60">reviews</div>
+                    <div className="text-right">
+                      <div className="text-3xl font-black text-gradient-cyan-pink group-hover:scale-110 transition-transform duration-300">
+                        {category.count}
+                      </div>
+                      <div className="text-sm text-white/60 group-hover:text-white/80 transition-colors">reviews</div>
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white group-hover:text-gradient-neon transition-all duration-300 mb-2">
+                    {category.name}
+                  </h3>
+                  <p className="text-white/60 group-hover:text-white/80 transition-colors mb-4">
+                    Discover the best platforms in this category
+                  </p>
+                  <div className="flex items-center justify-end">
+                    <ArrowRight className="w-6 h-6 text-white/40 group-hover:text-neon-purple group-hover:translate-x-2 transition-all duration-300" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-gradient-neon transition-all duration-300 mb-2">
-                  {category.name}
-                </h3>
-                <p className="text-white/60 group-hover:text-white/80 transition-colors">
-                  Discover the best platforms in this category
-                </p>
               </Link>
             ))}
           </div>
