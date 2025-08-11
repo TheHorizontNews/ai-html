@@ -181,6 +181,59 @@ export const mockComparisons = [
     winner: 'crushon',
     summary: 'CrushOn.AI offers better user experience while JanitorAI provides more free content.',
     lastUpdated: '2025-01-14'
+  },
+  {
+    id: 'lovescape-vs-crushon',
+    title: 'Lovescape vs CrushOn.AI – NSFW AI Showdown',
+    slug: 'lovescape-vs-crushon-ai',
+    apps: ['lovescape', 'crushon'],
+    winner: 'lovescape',
+    summary: 'Lovescape provides premium experience while CrushOn.AI offers more affordable pricing.',
+    lastUpdated: '2025-01-13'
+  },
+  {
+    id: 'lovescape-vs-candy',
+    title: 'Lovescape vs Candy.AI – Which AI Dating App is Better?',
+    slug: 'lovescape-vs-candy-ai',
+    apps: ['lovescape', 'candy'],
+    winner: 'lovescape',
+    summary: 'Lovescape wins with superior features but Candy.AI offers better value for money.',
+    lastUpdated: '2025-01-12'
+  }
+];
+
+export const mockGuides = [
+  {
+    id: 'best-ai-girlfriend-apps',
+    title: '15 Best AI Girlfriend Apps in 2025',
+    slug: 'best-ai-girlfriend-apps',
+    category: 'Guide',
+    description: 'Complete guide to the best AI girlfriend and dating apps available in 2025.',
+    lastUpdated: '2025-01-15'
+  },
+  {
+    id: 'how-to-create-ai-girlfriend',
+    title: 'How to Create an AI Girlfriend – Step-by-Step Guide',
+    slug: 'how-to-create-an-ai-girlfriend',
+    category: 'Tutorial',
+    description: 'Learn how to create your own AI girlfriend with our comprehensive guide.',
+    lastUpdated: '2025-01-14'
+  },
+  {
+    id: 'ai-girlfriend-roleplay-guide',
+    title: 'AI Girlfriend Roleplay – Ultimate Beginner\'s Guide',
+    slug: 'ai-girlfriend-roleplay-guide',
+    category: 'Guide',
+    description: 'Master the art of AI girlfriend roleplay with tips and tricks.',
+    lastUpdated: '2025-01-13'
+  },
+  {
+    id: 'lovescape-alternatives',
+    title: '10 Best Lovescape Alternatives in 2025',
+    slug: 'lovescape-alternatives',
+    category: 'Alternatives',
+    description: 'Discover the best alternatives to Lovescape with detailed comparisons.',
+    lastUpdated: '2025-01-12'
   }
 ];
 
