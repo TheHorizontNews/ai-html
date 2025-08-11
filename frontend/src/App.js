@@ -6,6 +6,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Homepage from "./pages/Homepage";
 import ReviewPage from "./pages/ReviewPage";
+import ComparisonPage from "./pages/ComparisonPage";
+import GuidePage from "./pages/GuidePage";
 import { Toaster } from "./components/ui/toaster";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
