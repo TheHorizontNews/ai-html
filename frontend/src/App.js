@@ -35,23 +35,37 @@ function App() {
 
   // Add scroll animations
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
+    // Simple fallback for production
+    const timer = setTimeout(() => {
+      const animatedElements = document.querySelectorAll('.scroll-animate');
+      animatedElements.forEach(el => el.classList.add('visible'));
+    }, 500);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, observerOptions);
+    // Advanced observer for modern browsers
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
 
-    const animatedElements = document.querySelectorAll('.scroll-animate');
-    animatedElements.forEach(el => observer.observe(el));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
 
-    return () => observer.disconnect();
+      const animatedElements = document.querySelectorAll('.scroll-animate');
+      animatedElements.forEach(el => observer.observe(el));
+
+      return () => {
+        observer.disconnect();
+        clearTimeout(timer);
+      };
+    }
+
+    return () => clearTimeout(timer);
   }, []);
 
   const helloWorldApi = async () => {
