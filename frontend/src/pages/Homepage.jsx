@@ -134,7 +134,7 @@ const Homepage = () => {
             dating apps, and chatbot platforms. Find your perfect AI partner with our comprehensive guides.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center animate-fadeInUp" style={{ animationDelay: '0.8s' }}>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fadeInUp" style={{ animationDelay: '0.8s' }}>
             <button 
               onClick={() => {
                 const topRatedSection = document.querySelector('[value="top-rated"]');
@@ -145,9 +145,9 @@ const Homepage = () => {
                   }, 300);
                 }
               }}
-              className="btn-premium text-lg px-10 py-4 group"
+              className="btn-premium btn-hero group"
             >
-              <TrendingUp className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform" />
+              <TrendingUp className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
               Browse Top Reviews
             </button>
             <button 
@@ -155,15 +155,14 @@ const Homepage = () => {
                 const filterSection = document.querySelector('[data-filter-section]');
                 if (filterSection) {
                   filterSection.scrollIntoView({ behavior: 'smooth' });
-                  // Focus on search functionality
                   setTimeout(() => {
                     setSelectedFilter('all');
                   }, 500);
                 }
               }}
-              className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan group"
+              className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-6 py-3 text-base font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-lg transition-all duration-300 hover-glow-cyan group h-12"
             >
-              <Search className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
+              <Search className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
               Find Your Match
             </button>
           </div>
