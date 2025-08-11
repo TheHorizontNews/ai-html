@@ -134,14 +134,37 @@ const Homepage = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center animate-fadeInUp" style={{ animationDelay: '0.8s' }}>
-            <button className="btn-premium text-lg px-10 py-4">
-              <TrendingUp className="w-6 h-6 mr-3" />
+            <button 
+              onClick={() => {
+                const topRatedSection = document.querySelector('[value="top-rated"]');
+                if (topRatedSection) {
+                  topRatedSection.click();
+                  setTimeout(() => {
+                    document.querySelector('.scroll-animate')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 300);
+                }
+              }}
+              className="btn-premium text-lg px-10 py-4 group"
+            >
+              <TrendingUp className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform" />
               Browse Top Reviews
             </button>
-            <Button size="lg" className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan">
-              <Search className="w-6 h-6 mr-3" />
+            <button 
+              onClick={() => {
+                const filterSection = document.querySelector('[data-filter-section]');
+                if (filterSection) {
+                  filterSection.scrollIntoView({ behavior: 'smooth' });
+                  // Focus on search functionality
+                  setTimeout(() => {
+                    setSelectedFilter('all');
+                  }, 500);
+                }
+              }}
+              className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan group"
+            >
+              <Search className="w-6 h-6 mr-3 group-hover:scale-110 transition-transform" />
               Find Your Match
-            </Button>
+            </button>
           </div>
         </div>
       </section>
