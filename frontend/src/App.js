@@ -8,7 +8,9 @@ import Homepage from "./pages/Homepage";
 import ReviewPage from "./pages/ReviewPage";
 import ComparisonPage from "./pages/ComparisonPage";
 import GuidePage from "./pages/GuidePage";
+import UniversalPage from "./pages/UniversalPage";
 import { Toaster } from "./components/ui/toaster";
+import { getAllPages } from "./data/allPages";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
