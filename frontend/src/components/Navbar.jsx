@@ -161,22 +161,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
               </NavigationMenuList>
             </NavigationMenu>
 
-            {/* Search and Theme Toggle */}
+            {/* Search */}
             <div className="flex items-center space-x-3">
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className="text-white/70 hover:text-neon-cyan hover:bg-white/5 border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300"
-              >
+              <Button variant="ghost" size="sm" className="text-white/70 hover:text-neon-cyan hover:bg-white/5 border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300">
                 <Search className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={toggleDarkMode}
-                className="text-white/70 hover:text-neon-purple hover:bg-white/5 border border-white/20 hover:border-neon-purple/50 rounded-xl transition-all duration-300"
-              >
-                {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </Button>
             </div>
           </div>
