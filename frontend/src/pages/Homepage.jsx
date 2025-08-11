@@ -341,16 +341,16 @@ const Homepage = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link to="/reviews">
-                <button className="btn-premium text-lg px-10 py-4">
-                  <Sparkles className="w-5 h-5 mr-3" />
+                <button className="btn-premium text-lg px-10 py-4 group">
+                  <Sparkles className="w-5 h-5 mr-3 group-hover:rotate-180 transition-transform duration-500" />
                   Browse All Reviews
                 </button>
               </Link>
               <Link to="/guides">
-                <Button size="lg" className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan">
-                  <Gem className="w-5 h-5 mr-3" />
+                <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan group">
+                  <Gem className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
                   Read Our Guides
-                </Button>
+                </button>
               </Link>
             </div>
           </div>
