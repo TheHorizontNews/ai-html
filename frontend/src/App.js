@@ -33,37 +33,13 @@ function App() {
     }
   }, [darkMode]);
 
-  // Add scroll animations
+  // Simplified scroll animations
   useEffect(() => {
-    // Simple fallback for production
+    // Remove complex observer, use simple timeout
     const timer = setTimeout(() => {
       const animatedElements = document.querySelectorAll('.scroll-animate');
       animatedElements.forEach(el => el.classList.add('visible'));
-    }, 500);
-
-    // Advanced observer for modern browsers
-    if (typeof IntersectionObserver !== 'undefined') {
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, observerOptions);
-
-      const animatedElements = document.querySelectorAll('.scroll-animate');
-      animatedElements.forEach(el => observer.observe(el));
-
-      return () => {
-        observer.disconnect();
-        clearTimeout(timer);
-      };
-    }
+    }, 100);
 
     return () => clearTimeout(timer);
   }, []);
