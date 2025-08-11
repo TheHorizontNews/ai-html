@@ -67,18 +67,6 @@ function App() {
           <Routes>
             <Route path="/" element={<Homepage />} />
             
-            {/* Specific Comparison Routes - Must come before /:slug */}
-            <Route path="/lovescape-vs-replika" element={<ComparisonPage />} />
-            <Route path="/crushon-ai-vs-janitorai" element={<ComparisonPage />} />
-            <Route path="/lovescape-vs-crushon-ai" element={<ComparisonPage />} />
-            <Route path="/lovescape-vs-candy-ai" element={<ComparisonPage />} />
-            
-            {/* Specific Guide Routes - Must come before /:slug */}
-            <Route path="/best-ai-girlfriend-apps" element={<GuidePage />} />
-            <Route path="/how-to-create-an-ai-girlfriend" element={<GuidePage />} />
-            <Route path="/ai-girlfriend-roleplay-guide" element={<GuidePage />} />
-            <Route path="/lovescape-alternatives" element={<GuidePage />} />
-            
             {/* Category Pages */}
             <Route path="/reviews" element={<Homepage />} />
             <Route path="/comparisons" element={<Homepage />} />
@@ -87,7 +75,19 @@ function App() {
             <Route path="/category/:category" element={<Homepage />} />
             <Route path="/tag/:tag" element={<Homepage />} />
             
-            {/* Generic slug route - Must be last */}
+            {/* Specific Comparison Routes */}
+            <Route path="/lovescape-vs-replika" element={<ComparisonPage />} />
+            <Route path="/crushon-ai-vs-janitorai" element={<ComparisonPage />} />
+            <Route path="/lovescape-vs-crushon-ai" element={<ComparisonPage />} />
+            <Route path="/lovescape-vs-candy-ai" element={<ComparisonPage />} />
+            
+            {/* Specific Guide Routes */}
+            <Route path="/best-ai-girlfriend-apps" element={<GuidePage />} />
+            <Route path="/how-to-create-an-ai-girlfriend" element={<GuidePage />} />
+            <Route path="/ai-girlfriend-roleplay-guide" element={<GuidePage />} />
+            <Route path="/lovescape-alternatives" element={<GuidePage />} />
+            
+            {/* Generic slug route for reviews - Must be last */}
             <Route path="/:slug" element={<ReviewPage />} />
           </Routes>
         </main>
