@@ -14,27 +14,6 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 function App() {
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode');
-    return saved ? JSON.parse(saved) : true; // Default to dark mode
-  });
-
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem('darkMode', JSON.stringify(newMode));
-  };
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    }
-  }, [darkMode]);
-
   // Simplified scroll animations
   useEffect(() => {
     // Remove complex observer, use simple timeout
@@ -60,9 +39,9 @@ function App() {
   }, []);
 
   return (
-    <div className={`App min-h-screen bg-dark-bg-primary text-white ${darkMode ? 'dark' : 'light'}`}>
+    <div className="App min-h-screen bg-dark-bg-primary text-white dark">
       <BrowserRouter>
-        <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        <Navbar />
         <main className="flex-1 pt-16">
           <Routes>
             <Route path="/" element={<Homepage />} />
