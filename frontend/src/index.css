@@ -347,27 +347,28 @@ code {
   overflow: hidden;
   background: linear-gradient(135deg, hsl(var(--neon-purple)) 0%, hsl(var(--neon-cyan)) 100%);
   border: none;
-  border-radius: 12px;
-  padding: 14px 28px;
+  border-radius: 8px;
+  padding: 10px 20px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
   color: white;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: fit-content;
+  height: 40px;
 }
 
 .btn-premium:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px hsl(var(--neon-purple) / 0.6);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px hsl(var(--neon-purple) / 0.4);
 }
 
 .btn-premium:active {
-  transform: translateY(-1px) scale(0.98);
+  transform: translateY(-1px) scale(0.99);
 }
 
 .btn-premium::before {
@@ -385,32 +386,20 @@ code {
   left: 100%;
 }
 
-/* Button pulse animation */
-.btn-premium::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(135deg, hsl(var(--neon-purple)) 0%, hsl(var(--neon-cyan)) 100%);
-  border-radius: 14px;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+/* Hero buttons - slightly larger */
+.btn-hero {
+  padding: 12px 24px;
+  font-size: 16px;
+  height: 48px;
+  border-radius: 10px;
 }
 
-.btn-premium:hover::after {
-  opacity: 0.3;
-  animation: pulse-border 2s ease-in-out infinite;
-}
-
-@keyframes pulse-border {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.1;
-  }
+/* Small buttons */
+.btn-small {
+  padding: 8px 16px;
+  font-size: 12px;
+  height: 36px;
+  border-radius: 6px;
 }
 
 /* Typography improvements */
