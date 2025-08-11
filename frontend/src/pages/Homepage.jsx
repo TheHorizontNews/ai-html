@@ -88,8 +88,8 @@ const Homepage = () => {
           <Link to={`/${review.slug}`}>
             <button className="w-full btn-premium group">
               <Rocket className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
-              Read Full Review
-              <ArrowRight className="w-4 h-4 ml-auto group-hover:translate-x-1 transition-transform" />
+              Read Review
+              <ArrowRight className="w-3 h-3 ml-auto group-hover:translate-x-1 transition-transform" />
             </button>
           </Link>
         </CardContent>
