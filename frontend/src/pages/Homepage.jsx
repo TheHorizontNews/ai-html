@@ -171,7 +171,7 @@ const Homepage = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Quick Filters */}
-        <section className="mb-16 scroll-animate">
+        <section className="mb-16 scroll-animate" data-filter-section>
           <div className="flex items-center gap-4 mb-8">
             <div className="w-10 h-10 bg-gradient-purple-cyan rounded-xl flex items-center justify-center glow-purple">
               <Filter className="w-5 h-5 text-white" />
@@ -187,12 +187,24 @@ const Homepage = () => {
             ].map((filter) => (
               <button
                 key={filter.id}
-                onClick={() => setSelectedFilter(filter.id)}
+                onClick={() => {
+                  setSelectedFilter(filter.id);
+                  // Scroll to "all" tab content
+                  setTimeout(() => {
+                    const allTab = document.querySelector('[value="all"]');
+                    if (allTab) {
+                      allTab.click();
+                      setTimeout(() => {
+                        document.querySelector('[data-content="all"]')?.scrollIntoView({ behavior: 'smooth' });
+                      }, 300);
+                    }
+                  }, 100);
+                }}
                 className={`${
                   selectedFilter === filter.id 
-                    ? `${filter.gradient} text-white glow-purple` 
-                    : 'bg-white/10 text-white/80 hover:bg-white/20 hover-glow-cyan'
-                } px-6 py-3 rounded-xl font-semibold transition-all duration-300 backdrop-blur-md border border-white/20 hover:border-neon-purple/50`}
+                    ? `${filter.gradient} text-white glow-purple transform scale-105` 
+                    : 'bg-white/10 text-white/80 hover:bg-white/20 hover-glow-cyan hover:scale-105'
+                } px-6 py-3 rounded-xl font-semibold transition-all duration-300 backdrop-blur-md border border-white/20 hover:border-neon-purple/50 cursor-pointer`}
               >
                 <span className="mr-3 text-lg">{filter.icon}</span>
                 {filter.label}
