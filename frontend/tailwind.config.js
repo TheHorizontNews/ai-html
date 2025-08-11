@@ -53,8 +53,15 @@ module.exports = {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
-  			'neon-green': 'hsl(var(--neon-green))',
-  			'electric-blue': 'hsl(var(--electric-blue))'
+  			'neon-purple': 'hsl(var(--neon-purple))',
+  			'neon-cyan': 'hsl(var(--neon-cyan))',
+  			'neon-pink': 'hsl(var(--neon-pink))',
+  			'neon-blue': 'hsl(var(--neon-blue))',
+  			'neon-violet': 'hsl(var(--neon-violet))',
+  			'dark-bg-primary': 'hsl(var(--dark-bg-primary))',
+  			'dark-bg-secondary': 'hsl(var(--dark-bg-secondary))',
+  			'dark-bg-tertiary': 'hsl(var(--dark-bg-tertiary))',
+  			'dark-surface': 'hsl(var(--dark-surface))'
   		},
   		keyframes: {
   			'accordion-down': {
@@ -77,6 +84,13 @@ module.exports = {
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out'
+  		},
+  		fontFamily: {
+  			sans: ['Inter', 'sans-serif'],
+  		},
+  		backgroundImage: {
+  			'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+  			'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
   		}
   	}
   },
