@@ -32,7 +32,13 @@ const ReviewPage = () => {
   const { slug } = useParams();
   const review = getReviewBySlug(slug);
 
+  // Debug logging
+  console.log('ReviewPage - slug:', slug);
+  console.log('ReviewPage - review found:', review);
+  console.log('ReviewPage - mockReviews available:', mockReviews.length);
+
   if (!review) {
+    console.error('Review not found for slug:', slug);
     return (
       <div className="min-h-screen flex items-center justify-center bg-dark-bg-primary">
         <div className="text-center p-8 bg-dark-bg-secondary/50 backdrop-blur-xl rounded-3xl border border-white/10">
@@ -41,6 +47,7 @@ const ReviewPage = () => {
           </div>
           <h1 className="text-3xl font-bold text-gradient-neon mb-4">Review Not Found</h1>
           <p className="text-white/70 mb-6">The review you're looking for doesn't exist.</p>
+          <p className="text-white/50 text-sm mb-4">Slug: {slug}</p>
           <Link to="/">
             <button className="btn-premium">
               <ArrowRight className="w-4 h-4 mr-2" />
