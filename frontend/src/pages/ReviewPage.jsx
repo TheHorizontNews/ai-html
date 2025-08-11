@@ -31,18 +31,15 @@ import {
 const ReviewPage = () => {
   const { slug } = useParams();
   
-  // Find review immediately without complex logic
+  // Direct data access without complex functions
   const review = mockReviews.find(r => r.slug === slug);
 
   if (!review) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-dark-bg-primary">
         <div className="text-center p-8 bg-dark-bg-secondary/50 backdrop-blur-xl rounded-3xl border border-white/10 max-w-md">
-          <div className="w-16 h-16 bg-gradient-neon rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <X className="w-8 h-8 text-white" />
-          </div>
           <h1 className="text-2xl font-bold text-gradient-neon mb-4">Review Not Found</h1>
-          <p className="text-white/70 mb-6">The review you're looking for doesn't exist.</p>
+          <p className="text-white/70 mb-6">Looking for: {slug}</p>
           <Link to="/">
             <button className="btn-premium">
               <ArrowRight className="w-4 h-4 mr-2" />
