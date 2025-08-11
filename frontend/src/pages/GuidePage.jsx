@@ -16,7 +16,7 @@ import {
 
 const GuidePage = () => {
   const { slug } = useParams();
-  const guide = mockGuides.find(g => g.slug === slug);
+  const guide = getGuideBySlug(slug);
   
   if (!guide) {
     return (
