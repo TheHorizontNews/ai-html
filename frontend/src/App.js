@@ -67,6 +67,20 @@ function App() {
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/:slug" element={<ReviewPage />} />
+            
+            {/* Comparison Routes */}
+            <Route path="/lovescape-vs-replika" element={<ComparisonPage />} />
+            <Route path="/crushon-ai-vs-janitorai" element={<ComparisonPage />} />
+            <Route path="/lovescape-vs-crushon-ai" element={<ComparisonPage />} />
+            <Route path="/lovescape-vs-candy-ai" element={<ComparisonPage />} />
+            
+            {/* Guide Routes */}
+            <Route path="/best-ai-girlfriend-apps" element={<GuidePage />} />
+            <Route path="/how-to-create-an-ai-girlfriend" element={<GuidePage />} />
+            <Route path="/ai-girlfriend-roleplay-guide" element={<GuidePage />} />
+            <Route path="/lovescape-alternatives" element={<GuidePage />} />
+            
+            {/* Category Pages */}
             <Route path="/reviews" element={<Homepage />} />
             <Route path="/comparisons" element={<Homepage />} />
             <Route path="/guides" element={<Homepage />} />
