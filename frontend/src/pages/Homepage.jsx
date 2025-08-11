@@ -163,7 +163,7 @@ const Homepage = () => {
             </div>
             <h2 className="text-4xl font-black text-gradient-purple-cyan">Quick Filters</h2>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 justify-center">
             {[
               { id: 'all', label: 'All Reviews', icon: '🔍', gradient: 'bg-gradient-neon' },
               { id: 'nsfw', label: 'NSFW Content', icon: '🔞', gradient: 'bg-gradient-purple-pink' },
