@@ -11,7 +11,7 @@ import {
 import { mockReviews, mockComparisons } from '../data/mock';
 import { Moon, Sun, Search, Menu, X, Sparkles, ArrowRight } from 'lucide-react';
 
-const Navbar = ({ darkMode, toggleDarkMode }) => {
+const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
