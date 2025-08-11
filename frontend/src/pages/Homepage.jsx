@@ -347,16 +347,16 @@ const Homepage = () => {
             <p className="text-xl text-white/80 mb-10 leading-relaxed">
               Start your journey into AI dating and companionship with our expertly curated reviews and guides.
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/reviews">
-                <button className="btn-premium text-lg px-10 py-4 group">
-                  <Sparkles className="w-5 h-5 mr-3 group-hover:rotate-180 transition-transform duration-500" />
+                <button className="btn-premium group">
+                  <Sparkles className="w-4 h-4 mr-2 group-hover:rotate-180 transition-transform duration-500" />
                   Browse All Reviews
                 </button>
               </Link>
               <Link to="/guides">
-                <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-10 py-4 text-lg font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-xl transition-all duration-300 hover-glow-cyan group">
-                  <Gem className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
+                <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-6 py-3 text-sm font-semibold border border-white/20 hover:border-neon-cyan/50 rounded-lg transition-all duration-300 hover-glow-cyan group h-10">
+                  <Gem className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
                   Read Our Guides
                 </button>
               </Link>
