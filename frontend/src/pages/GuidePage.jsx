@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
-import { mockGuides } from '../data/mock';
+import { mockGuides, getGuideBySlug } from '../data/mock';
 import { 
   Calendar,
   ArrowRight,
