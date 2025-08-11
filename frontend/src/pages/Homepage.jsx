@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { mockReviews, getTopRatedReviews, getLatestReviews, mockCategories, mockTags } from '../data/mock';
-import { Star, TrendingUp, Clock, Filter, Search, Sparkles, Zap, Heart, Crown, Rocket, Gem } from 'lucide-react';
+import { Star, TrendingUp, Clock, Filter, Search, Sparkles, Zap, Heart, Crown, Rocket, Gem, ArrowRight } from 'lucide-react';
 
 const Homepage = () => {
   const [selectedFilter, setSelectedFilter] = useState('all');
