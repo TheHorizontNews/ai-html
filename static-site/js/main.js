@@ -93,6 +93,13 @@ function initFilters() {
     const filterButtons = $$('.filter-button');
     const reviewCards = $$('.review-card');
     
+    // Initially show all cards
+    reviewCards.forEach(card => {
+        card.style.display = 'block';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+    });
+    
     filterButtons.forEach(button => {
         button.addEventListener('click', (e) => {
             e.preventDefault();
@@ -105,45 +112,44 @@ function initFilters() {
             
             // Filter review cards
             reviewCards.forEach(card => {
-                const tags = card.getAttribute('data-tags') || '';
-                const price = card.getAttribute('data-price') || '';
+                const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+                const price = (card.getAttribute('data-price') || '').toLowerCase();
                 
-                let shouldShow = true;
+                let shouldShow = false;
                 
-                if (filter === 'nsfw') {
-                    shouldShow = tags.toLowerCase().includes('nsfw');
+                if (filter === 'all') {
+                    shouldShow = true;
+                } else if (filter === 'nsfw') {
+                    shouldShow = tags.includes('nsfw');
                 } else if (filter === 'free') {
-                    shouldShow = price.toLowerCase().includes('free');
+                    shouldShow = price.includes('free') || tags.includes('free');
                 } else if (filter === 'premium') {
-                    shouldShow = !price.toLowerCase().includes('free');
+                    shouldShow = !price.includes('free') && (price.includes('$') || tags.includes('premium'));
                 }
                 
+                // Show/hide cards with animation
                 if (shouldShow) {
                     card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 50);
+                    // Force reflow before animation
+                    card.offsetHeight;
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
                 } else {
                     card.style.opacity = '0';
                     card.style.transform = 'translateY(20px)';
                     setTimeout(() => {
-                        card.style.display = 'none';
+                        if (card.style.opacity === '0') {
+                            card.style.display = 'none';
+                        }
                     }, 300);
                 }
             });
             
-            // Scroll to reviews section if not "all"
+            // Switch to "All Reviews" tab if not filtering "all"
             if (filter !== 'all') {
                 const allTab = $('[data-tab="all"]');
-                if (allTab) {
+                if (allTab && !allTab.classList.contains('active')) {
                     allTab.click();
-                    setTimeout(() => {
-                        const reviewsSection = $('[data-content="all"]');
-                        if (reviewsSection) {
-                            reviewsSection.scrollIntoView({ behavior: 'smooth' });
-                        }
-                    }, 300);
                 }
             }
         });
