@@ -100,7 +100,8 @@ function initFilters() {
         card.style.display = 'block';
         card.style.opacity = '1';
         card.style.transform = 'translateY(0)';
-        card.style.transition = 'all 0.3s ease';
+        card.style.visibility = 'visible';
+        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
         console.log(`Card ${index}:`, card.getAttribute('data-tags'), card.getAttribute('data-price'));
     });
     
@@ -134,47 +135,60 @@ function initFilters() {
                 }
             }
             
-            // Small delay to let tab switch complete
+            // Filter review cards immediately - no delay needed
             setTimeout(() => {
-                // Filter review cards
-                reviewCards.forEach((card, cardIndex) => {
-                    const tags = (card.getAttribute('data-tags') || '').toLowerCase();
-                    const price = (card.getAttribute('data-price') || '').toLowerCase();
-                    
-                    let shouldShow = false;
-                    
-                    if (filter === 'all') {
-                        shouldShow = true;
-                    } else if (filter === 'nsfw') {
-                        shouldShow = tags.includes('nsfw');
-                    } else if (filter === 'free') {
-                        shouldShow = price.includes('free') || tags.includes('free');
-                    } else if (filter === 'premium') {
-                        shouldShow = price.includes('$') || tags.includes('premium');
-                    }
-                    
-                    console.log(`Card ${cardIndex} should show:`, shouldShow, 'tags:', tags, 'price:', price);
-                    
-                    // Show/hide cards immediately without animation conflicts
-                    if (shouldShow) {
-                        card.style.display = 'block';
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                        card.style.visibility = 'visible';
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(20px)';
-                        // Don't set display none, just make invisible
-                        setTimeout(() => {
-                            if (card.style.opacity === '0') {
-                                card.style.visibility = 'hidden';
-                            }
-                        }, 300);
-                    }
-                });
-            }, 100);
+                filterReviewCards(filter);
+            }, 50); // Very short delay just to ensure tab switch is complete
         });
     });
+}
+
+// Separate function for filtering cards to avoid conflicts
+function filterReviewCards(filter) {
+    const reviewCards = $$('.review-card');
+    let visibleCount = 0;
+    
+    console.log('Filtering cards with filter:', filter);
+    
+    reviewCards.forEach((card, cardIndex) => {
+        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+        const price = (card.getAttribute('data-price') || '').toLowerCase();
+        
+        let shouldShow = false;
+        
+        if (filter === 'all') {
+            shouldShow = true;
+        } else if (filter === 'nsfw') {
+            shouldShow = tags.includes('nsfw');
+        } else if (filter === 'free') {
+            shouldShow = price.includes('free') || tags.includes('free');
+        } else if (filter === 'premium') {
+            shouldShow = price.includes('$') || tags.includes('premium');
+        }
+        
+        console.log(`Card ${cardIndex} should show:`, shouldShow, 'tags:', tags, 'price:', price);
+        
+        // Clear any existing timers by removing/adding classes
+        card.classList.remove('filtering');
+        
+        if (shouldShow) {
+            visibleCount++;
+            // Show the card immediately
+            card.style.display = 'block';
+            card.style.visibility = 'visible';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+            card.style.pointerEvents = 'auto';
+        } else {
+            // Hide the card immediately  
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.pointerEvents = 'none';
+            // Don't change display or visibility to avoid layout shifts
+        }
+    });
+    
+    console.log(`Filtered: ${visibleCount} cards visible out of ${reviewCards.length} total`);
 }
 
 // Accordion functionality
