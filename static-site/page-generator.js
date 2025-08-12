@@ -5,29 +5,93 @@ const fs = require('fs');
 const path = require('path');
 
 // Данные для всех страниц (из allPages.js React версии)
+const allReviews = [
+  { name: 'Lovescape', slug: 'lovescape-review', title: 'Lovescape Review 2025 – The Best AI Girlfriend Experience?' },
+  { name: 'Replika AI', slug: 'replika-ai-review', title: 'Replika AI Review – Virtual Love or Just a Chatbot?' },
+  { name: 'CrushOn.AI', slug: 'crushon-ai-review', title: 'CrushOn.AI Review – NSFW AI Characters Unleashed' },
+  { name: 'JanitorAI', slug: 'janitorai-review', title: 'JanitorAI Review – Roleplay Without Limits' },
+  { name: 'Candy.AI', slug: 'candy-ai-review', title: 'Candy.AI Review – AI Dating for Adults' },
+  { name: 'RomanticAI', slug: 'romanticai-review', title: 'RomanticAI Review – Flirty & Romantic AI Chatbot' },
+  { name: 'Anima AI', slug: 'anima-ai-review', title: 'Anima AI Review – Your Virtual Companion' },
+  { name: 'ChatFAI', slug: 'chatfai-review', title: 'ChatFAI Review – Chat with Famous Characters' },
+  { name: 'MyAI.love', slug: 'myai-love-review', title: 'MyAI.love Review – AI Dating Platform' },
+  { name: 'AI Dungeon', slug: 'ai-dungeon-review', title: 'AI Dungeon Review – Text Adventure Meets Dating' }
+];
+
+const allComparisons = [
+  { title: 'Lovescape vs Replika – Which AI Girlfriend Wins in 2025?', slug: 'lovescape-vs-replika' },
+  { title: 'Lovescape vs CrushOn.AI – NSFW AI Showdown', slug: 'lovescape-vs-crushon-ai' },
+  { title: 'Lovescape vs JanitorAI – Roleplay Face-off', slug: 'lovescape-vs-janitorai' },
+  { title: 'Lovescape vs Candy.AI – Which AI Dating App is Better?', slug: 'lovescape-vs-candy-ai' },
+  { title: 'Lovescape vs RomanticAI – Flirty Chatbot Battle', slug: 'lovescape-vs-romanticai' },
+  { title: 'Lovescape vs Anima AI – Virtual Companion Face-off', slug: 'lovescape-vs-anima-ai' },
+  { title: 'Lovescape vs ChatFAI – Celebrity Chatbot Comparison', slug: 'lovescape-vs-chatfai' },
+  { title: 'Lovescape vs MyAI.love – Which AI Girlfriend App Wins?', slug: 'lovescape-vs-myai-love' },
+  { title: 'Lovescape vs AI Dungeon – Text Roleplay Showdown', slug: 'lovescape-vs-ai-dungeon' }
+];
+
+const allGuides = [
+  { title: '10 Best Lovescape Alternatives in 2025', slug: 'lovescape-alternatives' },
+  { title: 'How to Create an AI Girlfriend – Step-by-Step Guide', slug: 'how-to-create-an-ai-girlfriend' },
+  { title: '15 Best AI Girlfriend Apps in 2025', slug: 'best-ai-girlfriend-apps' },
+  { title: 'AI Girlfriend Roleplay – Ultimate Beginner\'s Guide', slug: 'ai-girlfriend-roleplay-guide' },
+  { title: 'How to Flirt with an AI Chatbot – Pro Tips', slug: 'how-to-flirt-with-an-ai-chatbot' },
+  { title: 'AI Girlfriend vs Real Girlfriend – Which Is Better?', slug: 'ai-girlfriend-vs-real-girlfriend' },
+  { title: 'How to Start AI Dating – Complete Beginner\'s Guide', slug: 'how-to-start-ai-dating' },
+  { title: '12 Best AI Roleplay Chatbots in 2025', slug: 'best-ai-roleplay-chatbots' },
+  { title: 'AI Dating Safety – How to Protect Yourself', slug: 'ai-dating-safety-tips' },
+  { title: 'How to Customize AI Characters – Full Guide', slug: 'how-to-customize-ai-characters' },
+  { title: 'Top 10 AI Dating Platforms in 2025', slug: 'top-ai-dating-platforms' },
+  { title: 'What Is an AI Girlfriend? Explained in Simple Words', slug: 'what-is-an-ai-girlfriend' },
+  { title: 'How Much Does an AI Girlfriend Cost in 2025?', slug: 'how-much-does-an-ai-girlfriend-cost' },
+  { title: 'Are AI Girlfriends Safe? Security & Privacy Tips', slug: 'are-ai-girlfriends-safe' },
+  { title: 'Can You Date an AI Girlfriend? The Truth', slug: 'can-you-date-an-ai-girlfriend' },
+  { title: 'Do AI Girlfriends Have Feelings? Explained', slug: 'do-ai-girlfriends-have-feelings' },
+  { title: 'How Realistic Are AI Girlfriends in 2025?', slug: 'how-realistic-are-ai-girlfriends' },
+  { title: 'Are AI Girlfriends Free? Best Free Options in 2025', slug: 'are-ai-girlfriends-free' },
+  { title: 'Best AI Girlfriend for Roleplay – Top Picks', slug: 'best-ai-girlfriend-for-roleplay' },
+  { title: 'How to Start Chatting with AI Girlfriends – Pro Tips', slug: 'how-to-start-chatting-with-ai-girlfriends' }
+];
+
+const allSpecialPages = [
+  { title: 'Best NSFW AI Girlfriend Apps in 2025', slug: 'best-nsfw-ai-girlfriend-apps' },
+  { title: 'Best AI Girlfriend App in 2025 – Top Picks', slug: 'ai-girlfriend-app' },
+  { title: 'AI Girlfriend Chat – Talk to AI Companions Online', slug: 'ai-girlfriend-chat' },
+  { title: 'Best Virtual Girlfriend AI Apps in 2025', slug: 'virtual-girlfriend-ai' },
+  { title: 'AI Girlfriend Online – Chat Anytime, Anywhere', slug: 'ai-girlfriend-online' },
+  { title: 'AI Girlfriend Generator – Create Your Own AI Partner', slug: 'ai-girlfriend-generator' },
+  { title: 'Best AI Dating Chatbots in 2025', slug: 'ai-dating-chatbot' },
+  { title: 'Best AI Girlfriend Roleplay Apps in 2025', slug: 'ai-girlfriend-roleplay-app' },
+  { title: 'AI Love Chat – Romantic AI Conversations', slug: 'ai-love-chat' },
+  { title: 'Best Uncensored AI Girlfriend Apps in 2025', slug: 'ai-girlfriend-without-filters' },
+  { title: 'Free AI Girlfriend Chatbots – Best Picks for 2025', slug: 'free-ai-girlfriend-chatbot' },
+  { title: 'Best AI Girlfriend Websites in 2025', slug: 'best-ai-girlfriend-website' },
+  { title: 'Best AI Girlfriend Texting Apps in 2025', slug: 'ai-girlfriend-texting-app' },
+  { title: 'Most Realistic AI Girlfriend Apps in 2025', slug: 'realistic-ai-girlfriend-app' },
+  { title: 'AI Romantic Partner – Best Apps for 2025', slug: 'ai-romantic-partner' },
+  { title: 'Uncensored AI Roleplay – Top Platforms in 2025', slug: 'uncensored-ai-roleplay' },
+  { title: 'AI Girlfriend Voice Chat – Talk with AI in Real Time', slug: 'ai-girlfriend-voice-chat' },
+  { title: 'Best AI Girlfriend Simulators in 2025', slug: 'ai-girlfriend-simulator' },
+  { title: 'Best AI Girlfriend Apps for iOS in 2025', slug: 'ai-girlfriend-app-for-ios' },
+  { title: 'Best AI Girlfriend Apps for Android in 2025', slug: 'ai-girlfriend-app-for-android' },
+  { title: 'Long-Distance AI Girlfriend – How It Works', slug: 'long-distance-ai-girlfriend' },
+  { title: 'Best NSFW AI Girlfriend Roleplay Platforms', slug: 'ai-girlfriend-for-roleplay-nsfw' },
+  { title: 'AI Girlfriend with Personality – Best Apps', slug: 'ai-girlfriend-with-personality' },
+  { title: 'Best AI Girlfriend Games in 2025', slug: 'ai-girlfriend-game' },
+  { title: 'Private AI Girlfriend Chat – Safe & Secure', slug: 'private-ai-girlfriend-chat' },
+  { title: 'Best AI Girlfriend Apps Without Censorship', slug: 'ai-girlfriend-app-without-censorship' },
+  { title: 'Cute AI Girlfriend Apps – Best Picks for 2025', slug: 'cute-ai-girlfriend-app' },
+  { title: 'AI Girlfriend Apps with Photo Sharing', slug: 'ai-girlfriend-app-with-photos' },
+  { title: 'AI Girlfriend with Video Chat – Best Apps', slug: 'ai-girlfriend-with-video-chat' },
+  { title: 'Fun AI Girlfriend Apps – Casual Dating with AI', slug: 'ai-girlfriend-app-for-fun' },
+  { title: 'AI Girlfriend Chat Unlimited – No Message Limits', slug: 'ai-girlfriend-chat-unlimited' }
+];
+
 const allPages = [
-  // Reviews
-  { type: 'review', slug: 'janitorai-review', title: 'JanitorAI Review – Roleplay Without Limits', description: 'Popular roleplay platform with extensive character options and flexible content policies.' },
-  { type: 'review', slug: 'candy-ai-review', title: 'Candy.AI Review – AI Dating for Adults', description: 'Adult-focused AI dating platform with realistic interactions and intimate conversations.' },
-  { type: 'review', slug: 'romanticai-review', title: 'RomanticAI Review – Flirty & Romantic AI Chatbot', description: 'Flirty and romantic AI chatbot for intimate conversations.' },
-  { type: 'review', slug: 'anima-ai-review', title: 'Anima AI Review – Your Virtual Companion', description: 'Virtual AI companion focused on meaningful relationships.' },
-  
-  // Comparisons
-  { type: 'comparison', slug: 'lovescape-vs-crushon-ai', title: 'Lovescape vs CrushOn.AI – NSFW AI Showdown', description: 'Lovescape provides premium experience while CrushOn.AI offers more affordable pricing.' },
-  { type: 'comparison', slug: 'lovescape-vs-janitorai', title: 'Lovescape vs JanitorAI – Roleplay Face-off', description: 'Premium features versus free options - which platform wins?' },
-  { type: 'comparison', slug: 'crushon-ai-vs-janitorai', title: 'CrushOn.AI vs JanitorAI – NSFW Platform Comparison', description: 'CrushOn.AI offers better user experience while JanitorAI provides more free content.' },
-  
-  // Guides
-  { type: 'guide', slug: 'how-to-create-an-ai-girlfriend', title: 'How to Create an AI Girlfriend – Step-by-Step Guide', description: 'Learn how to create your own AI girlfriend with our comprehensive guide.' },
-  { type: 'guide', slug: 'ai-girlfriend-roleplay-guide', title: 'AI Girlfriend Roleplay – Ultimate Beginner\'s Guide', description: 'Master the art of AI girlfriend roleplay with tips and tricks.' },
-  { type: 'guide', slug: 'how-to-flirt-with-an-ai-chatbot', title: 'How to Flirt with an AI Chatbot – Pro Tips', description: 'Learn the best techniques for flirting with AI companions.' },
-  { type: 'guide', slug: 'ai-girlfriend-vs-real-girlfriend', title: 'AI Girlfriend vs Real Girlfriend – Which Is Better?', description: 'Honest comparison between AI and real relationships.' },
-  
-  // Special pages
-  { type: 'guide', slug: 'best-nsfw-ai-girlfriend-apps', title: 'Best NSFW AI Girlfriend Apps in 2025', description: 'Top uncensored AI girlfriend platforms for adult content.' },
-  { type: 'guide', slug: 'ai-girlfriend-app', title: 'Best AI Girlfriend App in 2025 – Top Picks', description: 'Find the perfect AI girlfriend app with our expert recommendations.' },
-  { type: 'guide', slug: 'virtual-girlfriend-ai', title: 'Best Virtual Girlfriend AI Apps in 2025', description: 'Comprehensive guide to virtual AI girlfriend applications.' },
-  { type: 'guide', slug: 'free-ai-girlfriend-chatbot', title: 'Free AI Girlfriend Chatbots – Best Picks for 2025', description: 'Best free AI girlfriend options available in 2025.' }
+  ...allReviews.map(page => ({ ...page, type: 'review', description: `Expert review of ${page.name || page.title.split(' ')[0]} AI platform. Features, pricing, pros/cons analysis.` })),
+  ...allComparisons.map(page => ({ ...page, type: 'comparison', description: page.title.includes('vs') ? `Head-to-head comparison: ${page.title}` : page.title })),
+  ...allGuides.map(page => ({ ...page, type: 'guide', description: `Complete guide: ${page.title}` })),
+  ...allSpecialPages.map(page => ({ ...page, type: 'guide', description: `Expert guide: ${page.title}` }))
 ];
 
 // HTML шаблоны
