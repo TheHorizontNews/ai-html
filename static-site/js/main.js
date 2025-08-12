@@ -93,65 +93,86 @@ function initFilters() {
     const filterButtons = $$('.filter-button');
     const reviewCards = $$('.review-card');
     
-    // Initially show all cards
-    reviewCards.forEach(card => {
+    console.log('Initializing filters, found cards:', reviewCards.length);
+    
+    // Initially show all cards and make sure they stay visible
+    reviewCards.forEach((card, index) => {
         card.style.display = 'block';
         card.style.opacity = '1';
         card.style.transform = 'translateY(0)';
+        card.style.transition = 'all 0.3s ease';
+        console.log(`Card ${index}:`, card.getAttribute('data-tags'), card.getAttribute('data-price'));
     });
     
-    filterButtons.forEach(button => {
+    filterButtons.forEach((button, index) => {
+        console.log(`Filter button ${index}:`, button.getAttribute('data-filter'));
+        
         button.addEventListener('click', (e) => {
             e.preventDefault();
+            e.stopPropagation();
+            
             const filter = button.getAttribute('data-filter');
+            console.log('Filter clicked:', filter);
             
             // Remove active class from all buttons
             filterButtons.forEach(btn => btn.classList.remove('active'));
             // Add active class to clicked button
             button.classList.add('active');
             
-            // Filter review cards
-            reviewCards.forEach(card => {
-                const tags = (card.getAttribute('data-tags') || '').toLowerCase();
-                const price = (card.getAttribute('data-price') || '').toLowerCase();
+            // Switch to "All Reviews" tab first if not already active
+            const allTab = $('[data-tab="all"]');
+            if (allTab && !allTab.classList.contains('active')) {
+                // Remove active from all tab buttons
+                $$('.tabs-trigger').forEach(t => t.classList.remove('active'));
+                $$('.tabs-content').forEach(t => t.classList.remove('active'));
                 
-                let shouldShow = false;
-                
-                if (filter === 'all') {
-                    shouldShow = true;
-                } else if (filter === 'nsfw') {
-                    shouldShow = tags.includes('nsfw');
-                } else if (filter === 'free') {
-                    shouldShow = price.includes('free') || tags.includes('free');
-                } else if (filter === 'premium') {
-                    shouldShow = !price.includes('free') && (price.includes('$') || tags.includes('premium'));
-                }
-                
-                // Show/hide cards with animation
-                if (shouldShow) {
-                    card.style.display = 'block';
-                    // Force reflow before animation
-                    card.offsetHeight;
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        if (card.style.opacity === '0') {
-                            card.style.display = 'none';
-                        }
-                    }, 300);
-                }
-            });
-            
-            // Switch to "All Reviews" tab if not filtering "all"
-            if (filter !== 'all') {
-                const allTab = $('[data-tab="all"]');
-                if (allTab && !allTab.classList.contains('active')) {
-                    allTab.click();
+                // Activate all reviews tab
+                allTab.classList.add('active');
+                const allContent = $('.tabs-content[data-tab="all"]');
+                if (allContent) {
+                    allContent.classList.add('active');
                 }
             }
+            
+            // Small delay to let tab switch complete
+            setTimeout(() => {
+                // Filter review cards
+                reviewCards.forEach((card, cardIndex) => {
+                    const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+                    const price = (card.getAttribute('data-price') || '').toLowerCase();
+                    
+                    let shouldShow = false;
+                    
+                    if (filter === 'all') {
+                        shouldShow = true;
+                    } else if (filter === 'nsfw') {
+                        shouldShow = tags.includes('nsfw');
+                    } else if (filter === 'free') {
+                        shouldShow = price.includes('free') || tags.includes('free');
+                    } else if (filter === 'premium') {
+                        shouldShow = price.includes('$') || tags.includes('premium');
+                    }
+                    
+                    console.log(`Card ${cardIndex} should show:`, shouldShow, 'tags:', tags, 'price:', price);
+                    
+                    // Show/hide cards immediately without animation conflicts
+                    if (shouldShow) {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                        card.style.visibility = 'visible';
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        // Don't set display none, just make invisible
+                        setTimeout(() => {
+                            if (card.style.opacity === '0') {
+                                card.style.visibility = 'hidden';
+                            }
+                        }, 300);
+                    }
+                });
+            }, 100);
         });
     });
 }
