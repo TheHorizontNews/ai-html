@@ -88,20 +88,24 @@ function initTabs() {
     });
 }
 
-// Filter functionality for homepage
+// Filter functionality for homepage - FIXED VERSION
 function initFilters() {
     const filterButtons = $$('.filter-button');
     const reviewCards = $$('.review-card');
     
     console.log('Initializing filters, found cards:', reviewCards.length);
     
-    // Initially show all cards and make sure they stay visible
+    // Force all cards to be visible initially and override CSS animations
     reviewCards.forEach((card, index) => {
-        card.style.display = 'block';
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0)';
-        card.style.visibility = 'visible';
-        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        // Remove scroll-animate class to prevent CSS conflicts
+        card.classList.remove('scroll-animate');
+        // Force card to be visible
+        card.style.display = 'block !important';
+        card.style.opacity = '1 !important';
+        card.style.transform = 'translateY(0) !important';
+        card.style.visibility = 'visible !important';
+        card.style.transition = 'none !important';
+        card.classList.add('visible'); // Add visible class for scroll animations
         console.log(`Card ${index}:`, card.getAttribute('data-tags'), card.getAttribute('data-price'));
     });
     
@@ -123,11 +127,9 @@ function initFilters() {
             // Switch to "All Reviews" tab first if not already active
             const allTab = $('[data-tab="all"]');
             if (allTab && !allTab.classList.contains('active')) {
-                // Remove active from all tab buttons
                 $$('.tabs-trigger').forEach(t => t.classList.remove('active'));
                 $$('.tabs-content').forEach(t => t.classList.remove('active'));
                 
-                // Activate all reviews tab
                 allTab.classList.add('active');
                 const allContent = $('.tabs-content[data-tab="all"]');
                 if (allContent) {
@@ -135,20 +137,18 @@ function initFilters() {
                 }
             }
             
-            // Filter review cards immediately - no delay needed
-            setTimeout(() => {
-                filterReviewCards(filter);
-            }, 50); // Very short delay just to ensure tab switch is complete
+            // Apply filters immediately
+            applyFilter(filter);
         });
     });
 }
 
-// Separate function for filtering cards to avoid conflicts
-function filterReviewCards(filter) {
+// Simple and direct filtering function
+function applyFilter(filter) {
     const reviewCards = $$('.review-card');
     let visibleCount = 0;
     
-    console.log('Filtering cards with filter:', filter);
+    console.log('Applying filter:', filter);
     
     reviewCards.forEach((card, cardIndex) => {
         const tags = (card.getAttribute('data-tags') || '').toLowerCase();
@@ -166,29 +166,26 @@ function filterReviewCards(filter) {
             shouldShow = price.includes('$') || tags.includes('premium');
         }
         
-        console.log(`Card ${cardIndex} should show:`, shouldShow, 'tags:', tags, 'price:', price);
-        
-        // Clear any existing timers by removing/adding classes
-        card.classList.remove('filtering');
+        console.log(`Card ${cardIndex} should show:`, shouldShow);
         
         if (shouldShow) {
             visibleCount++;
-            // Show the card immediately
-            card.style.display = 'block';
-            card.style.visibility = 'visible';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-            card.style.pointerEvents = 'auto';
+            // Force show with !important to override CSS
+            card.style.setProperty('display', 'block', 'important');
+            card.style.setProperty('opacity', '1', 'important');
+            card.style.setProperty('visibility', 'visible', 'important');
+            card.style.setProperty('transform', 'translateY(0)', 'important');
+            card.classList.add('filter-visible');
+            card.classList.remove('filter-hidden');
         } else {
-            // Hide the card immediately  
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.pointerEvents = 'none';
-            // Don't change display or visibility to avoid layout shifts
+            // Force hide with !important
+            card.style.setProperty('display', 'none', 'important');
+            card.classList.add('filter-hidden');
+            card.classList.remove('filter-visible');
         }
     });
     
-    console.log(`Filtered: ${visibleCount} cards visible out of ${reviewCards.length} total`);
+    console.log(`Filter applied: ${visibleCount} cards visible out of ${reviewCards.length} total`);
 }
 
 // Accordion functionality
