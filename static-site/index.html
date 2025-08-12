@@ -10,14 +10,21 @@
     <meta name="keywords" content="AI girlfriend, AI companion, virtual girlfriend, AI dating, chatbot, Lovescape, Replika AI, CrushOn.AI, JanitorAI, Candy.AI">
     <meta name="author" content="AI Reviews">
     
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="AI Reviews - Premium AI Girlfriend & Companion Guide 2025">
+    <meta property="og:description" content="Expert reviews and guides for the best AI girlfriend apps and virtual companions. Find your perfect AI partner today.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ai-reviews.com">
+    <meta property="og:image" content="https://ai-reviews.com/images/og-image.jpg">
+    
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css">
     
-    <!-- Fonts -->
+    <!-- Preload critical resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body>
+<body class="loading">
     <!-- Navigation -->
     <nav class="navbar">
         <div class="navbar-container">
@@ -37,6 +44,17 @@
                 <a href="guides.html" class="navbar-link">Guides</a>
                 <a href="about.html" class="navbar-link">About</a>
             </div>
+
+            <!-- Mobile menu button -->
+            <button class="mobile-menu-button" id="mobile-menu-btn">☰</button>
+
+            <!-- Mobile Navigation -->
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="reviews.html" class="mobile-menu-link">All Reviews</a>
+                <a href="comparisons.html" class="mobile-menu-link">Comparisons</a>
+                <a href="guides.html" class="mobile-menu-link">Guides</a>
+                <a href="about.html" class="mobile-menu-link">About</a>
+            </div>
         </div>
     </nav>
 
@@ -46,32 +64,32 @@
         <section class="py-24 px-4" style="position: relative;">            
             <div class="container text-center">
                 <div class="flex items-center justify-center gap-4 mb-8">
-                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-neon" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-neon animate-pulse-neon" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                         <span style="font-size: 2rem;">✨</span>
                     </div>
-                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-cyan-pink" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-cyan-pink animate-pulse-cyan" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                         <span style="font-size: 2rem;">⚡</span>
                     </div>
-                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-pink" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-pink animate-pulse-pink" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                         <span style="font-size: 2rem;">💎</span>
                     </div>
                 </div>
                 
-                <h1 class="text-gradient-neon mb-6" style="font-size: clamp(3rem, 8vw, 8rem); font-weight: 900; line-height: 1;">
+                <h1 class="text-gradient-neon mb-6 animate-glow-rotate" style="font-size: clamp(3rem, 8vw, 8rem); font-weight: 900; line-height: 1;">
                     AI Reviews
                 </h1>
                 
-                <div class="text-neon-cyan mb-4" style="font-size: clamp(1.5rem, 4vw, 3rem); font-weight: bold;">
+                <div class="text-neon-cyan mb-4 animate-pulse-cyan" style="font-size: clamp(1.5rem, 4vw, 3rem); font-weight: bold;">
                     Premium AI Companion Guide
                 </div>
                 
-                <p class="text-white/80 mb-12" style="font-size: clamp(1.25rem, 3vw, 2rem); max-width: 64rem; margin: 0 auto; line-height: 1.6;">
+                <p class="text-white/80 mb-12 scroll-animate" style="font-size: clamp(1.25rem, 3vw, 2rem); max-width: 64rem; margin: 0 auto; line-height: 1.6;">
                     Your trusted source for <span class="text-gradient-purple-cyan" style="font-weight: bold;">honest reviews</span> of AI companions, 
                     dating apps, and chatbot platforms. Find your perfect AI partner with our comprehensive guides.
                 </p>
                 
                 <div class="flex justify-center">
-                    <a href="reviews.html" class="btn-premium btn-hero" style="text-decoration: none;">
+                    <a href="#reviews-section" class="btn-premium btn-hero" style="text-decoration: none;">
                         <span style="margin-right: 0.5rem;">📈</span>
                         Browse Top Reviews
                     </a>
@@ -80,20 +98,51 @@
         </section>
 
         <div class="container py-12">
-            <!-- Top Rated Reviews -->
-            <section class="mb-20">
-                <div class="text-center mb-12">
+            <!-- Quick Filters -->
+            <section class="mb-16" id="filters-section">
+                <div class="flex items-center gap-4 mb-8 justify-center scroll-animate">
+                    <div style="width: 2.5rem; height: 2.5rem;" class="bg-gradient-purple-cyan glow-purple animate-pulse-neon" style="border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 1.25rem;">🔍</span>
+                    </div>
+                    <h2 class="text-gradient-purple-cyan" style="font-size: 2.5rem; font-weight: 900;">Quick Filters</h2>
+                </div>
+                <div class="filter-buttons scroll-animate">
+                    <button class="filter-button active" data-filter="all" id="filter-all">
+                        <span style="margin-right: 0.75rem; font-size: 1.125rem;">🔍</span>
+                        All Reviews
+                    </button>
+                    <button class="filter-button" data-filter="nsfw" id="filter-nsfw">
+                        <span style="margin-right: 0.75rem; font-size: 1.125rem;">🔞</span>
+                        NSFW Content
+                    </button>
+                    <button class="filter-button" data-filter="free" id="filter-free">
+                        <span style="margin-right: 0.75rem; font-size: 1.125rem;">💚</span>
+                        Free Options
+                    </button>
+                    <button class="filter-button" data-filter="premium" id="filter-premium">
+                        <span style="margin-right: 0.75rem; font-size: 1.125rem;">⭐</span>
+                        Premium Features
+                    </button>
+                </div>
+            </section>
+
+            <!-- Main Reviews Section -->
+            <section class="mb-20" id="reviews-section">
+                <div class="text-center mb-12 scroll-animate">
                     <h2 class="text-gradient-neon mb-4" style="font-size: 3rem; font-weight: 900;">
-                        🏆 Top Rated AI Companions
+                        🏆 Top AI Companion Reviews
                     </h2>
                     <p class="text-white/70" style="font-size: 1.25rem; max-width: 48rem; margin: 0 auto;">
-                        These platforms have earned the highest ratings from our expert reviewers.
+                        Expert reviews of the most popular AI girlfriend and companion platforms in 2025.
                     </p>
                 </div>
                 
-                <div class="grid gap-8 md:grid-cols-2 grid-cols-3">
-                    <!-- Lovescape Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" id="reviews-grid">
+                    <!-- Lovescape Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,Roleplay,Premium" 
+                         data-price="$19.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -102,7 +151,9 @@
                                             <span style="font-size: 1.5rem;">✨</span>
                                         </div>
                                         <div>
-                                            <h3 class="text-white" style="font-weight: 900; font-size: 1.25rem;">Lovescape</h3>
+                                            <h3 class="text-white" style="font-weight: 900; font-size: 1.25rem;">
+                                                Lovescape
+                                            </h3>
                                             <div class="badge badge-gradient" style="margin-top: 0.25rem;">
                                                 <span style="margin-right: 0.25rem;">👑</span>
                                                 Top Rated
@@ -139,8 +190,11 @@
                         </div>
                     </div>
 
-                    <!-- Replika AI Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                    <!-- Replika AI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="SFW,Emotional Support,Popular,Free" 
+                         data-price="Free tier available" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -186,8 +240,11 @@
                         </div>
                     </div>
 
-                    <!-- CrushOn.AI Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                    <!-- CrushOn.AI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,Characters,Uncensored,Premium" 
+                         data-price="$14.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -232,23 +289,12 @@
                             </a>
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- All Reviews Section -->
-            <section class="mb-20">
-                <div class="text-center mb-12">
-                    <h2 class="text-gradient-purple-pink mb-4" style="font-size: 3rem; font-weight: 900;">
-                        📱 All AI Platforms
-                    </h2>
-                    <p class="text-white/70" style="font-size: 1.25rem; max-width: 48rem; margin: 0 auto;">
-                        Browse our complete collection of AI companion and dating app reviews.
-                    </p>
-                </div>
-                
-                <div class="grid gap-8 md:grid-cols-2 grid-cols-3">
-                    <!-- JanitorAI Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                    <!-- JanitorAI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,Characters,Free,Roleplay" 
+                         data-price="Free with API costs" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -294,8 +340,11 @@
                         </div>
                     </div>
 
-                    <!-- Candy.AI Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                    <!-- Candy.AI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,AI Dating,Premium,Adult" 
+                         data-price="$12.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -312,7 +361,7 @@
                                         </div>
                                     </div>
                                     <p class="text-white/70 mb-4" style="font-size: 0.875rem; line-height: 1.6;">
-                                        AI dating platform focused on adult interactions and personalized relationships.
+                                        AI dating platform focused on adult interactions and personalized virtual relationships.
                                     </p>
                                 </div>
                                 <div style="text-align: right; margin-left: 1rem;">
@@ -341,8 +390,11 @@
                         </div>
                     </div>
 
-                    <!-- RomanticAI Card -->
-                    <div class="card card-shadow hover-glow-purple" style="position: relative; transition: all 0.5s ease;">
+                    <!-- RomanticAI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="SFW,Romance,Premium,Flirty" 
+                         data-price="$16.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
                         <div class="p-6">
                             <div class="flex items-start justify-between">
                                 <div style="flex: 1;">
@@ -359,7 +411,7 @@
                                         </div>
                                     </div>
                                     <p class="text-white/70 mb-4" style="font-size: 0.875rem; line-height: 1.6;">
-                                        Romantic AI chatbot designed for intimate conversations and emotional connection.
+                                        Flirty and romantic AI chatbot designed for intimate conversations and emotional connection.
                                     </p>
                                 </div>
                                 <div style="text-align: right; margin-left: 1rem;">
@@ -387,11 +439,161 @@
                             </a>
                         </div>
                     </div>
+
+                    <!-- ChatFAI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,Characters,Premium,Anime" 
+                         data-price="$9.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between">
+                                <div style="flex: 1;">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div style="width: 3rem; height: 3rem;" class="bg-gradient-neon glow-cyan" style="border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 1.5rem;">🌟</span>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-white" style="font-weight: 900; font-size: 1.25rem;">ChatFAI</h3>
+                                            <div class="badge badge-gradient" style="margin-top: 0.25rem;">
+                                                <span style="margin-right: 0.25rem;">🎌</span>
+                                                Anime
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-white/70 mb-4" style="font-size: 0.875rem; line-height: 1.6;">
+                                        Anime-style AI characters with immersive storytelling and roleplay scenarios.
+                                    </p>
+                                </div>
+                                <div style="text-align: right; margin-left: 1rem;">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="star-rating">
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star">★</span>
+                                        </div>
+                                        <span class="text-gradient-neon" style="font-weight: bold;">3.9</span>
+                                    </div>
+                                    <div class="badge text-neon-cyan" style="background: rgba(0, 255, 255, 0.2);">$9.99/month</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="badge">Anime</span>
+                                <span class="badge">Characters</span>
+                                <span class="badge">Budget</span>
+                            </div>
+                            <a href="chatfai-review.html" class="btn-premium" style="width: 100%; text-decoration: none;">
+                                <span style="margin-right: 0.5rem;">🚀</span>
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- AI Dungeon Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="NSFW,Text Adventure,Premium,Creative" 
+                         data-price="$9.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between">
+                                <div style="flex: 1;">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div style="width: 3rem; height: 3rem;" class="bg-gradient-purple-cyan glow-purple" style="border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 1.5rem;">🗡️</span>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-white" style="font-weight: 900; font-size: 1.25rem;">AI Dungeon</h3>
+                                            <div class="badge badge-gradient" style="margin-top: 0.25rem;">
+                                                <span style="margin-right: 0.25rem;">📚</span>
+                                                Adventure
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-white/70 mb-4" style="font-size: 0.875rem; line-height: 1.6;">
+                                        Text-based adventure AI with unlimited creative storytelling and romantic options.
+                                    </p>
+                                </div>
+                                <div style="text-align: right; margin-left: 1rem;">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="star-rating">
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star">★</span>
+                                        </div>
+                                        <span class="text-gradient-purple-cyan" style="font-weight: bold;">3.8</span>
+                                    </div>
+                                    <div class="badge text-neon-purple" style="background: rgba(186, 85, 255, 0.2);">$9.99/month</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="badge">Adventure</span>
+                                <span class="badge">Creative</span>
+                                <span class="badge">Budget</span>
+                            </div>
+                            <a href="ai-dungeon-review.html" class="btn-premium" style="width: 100%; text-decoration: none;">
+                                <span style="margin-right: 0.5rem;">🚀</span>
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Anima AI Review Card -->
+                    <div class="review-card card card-shadow hover-glow-purple scroll-animate" 
+                         data-tags="SFW,Romance,Premium,Caring" 
+                         data-price="$15.99/month" 
+                         style="position: relative; transition: all 0.5s ease;">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between">
+                                <div style="flex: 1;">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div style="width: 3rem; height: 3rem;" class="bg-gradient-cyan-pink glow-cyan" style="border-radius: 0.75rem; display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 1.5rem;">💖</span>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-white" style="font-weight: 900; font-size: 1.25rem;">Anima AI</h3>
+                                            <div class="badge badge-gradient" style="margin-top: 0.25rem;">
+                                                <span style="margin-right: 0.25rem;">🌸</span>
+                                                Caring
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-white/70 mb-4" style="font-size: 0.875rem; line-height: 1.6;">
+                                        Gentle AI companion focused on caring relationships and emotional wellness.
+                                    </p>
+                                </div>
+                                <div style="text-align: right; margin-left: 1rem;">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="star-rating">
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star filled">★</span>
+                                            <span class="star">★</span>
+                                        </div>
+                                        <span class="text-gradient-cyan-pink" style="font-weight: bold;">4.1</span>
+                                    </div>
+                                    <div class="badge text-neon-cyan" style="background: rgba(0, 255, 255, 0.2);">$15.99/month</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="badge">SFW</span>
+                                <span class="badge">Caring</span>
+                                <span class="badge">Premium</span>
+                            </div>
+                            <a href="anima-ai-review.html" class="btn-premium" style="width: 100%; text-decoration: none;">
+                                <span style="margin-right: 0.5rem;">🚀</span>
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
             <!-- Categories Section -->
-            <section class="mt-20">
+            <section class="mt-20 scroll-animate">
                 <div class="text-center mb-12">
                     <h2 class="text-gradient-neon mb-4" style="font-size: 3rem; font-weight: 900;">
                         Browse by Category
@@ -400,21 +602,30 @@
                         Find exactly what you're looking for with our organized categories.
                     </p>
                 </div>
-                <div class="grid gap-6 grid-cols-2 grid-cols-3">
+                <div class="grid gap-6 lg:grid-cols-3 md:grid-cols-2 grid-cols-1">
                     <!-- AI Girlfriend Category -->
                     <a href="guides.html" class="card card-shadow hover-glow-purple" style="padding: 2rem; text-decoration: none; position: relative; overflow: hidden; transition: all 0.5s ease;">
                         <div style="position: relative; z-index: 10;">
                             <div class="flex items-center justify-between mb-4">
-                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-cyan glow-purple" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-cyan glow-purple animate-pulse-neon" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                                     <span style="font-size: 2rem;">💖</span>
                                 </div>
                                 <div style="text-align: right;">
-                                    <div class="text-gradient-cyan-pink" style="font-size: 1.875rem; font-weight: 900;">15</div>
+                                    <div class="text-gradient-cyan-pink" style="font-size: 1.875rem; font-weight: 900;">
+                                        15
+                                    </div>
                                     <div class="text-white/60" style="font-size: 0.875rem;">reviews</div>
                                 </div>
                             </div>
-                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">AI Girlfriend</h3>
-                            <p class="text-white/60 mb-4">Discover the best platforms in this category</p>
+                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">
+                                AI Girlfriend
+                            </h3>
+                            <p class="text-white/60 mb-4">
+                                Discover the best platforms in this category
+                            </p>
+                            <div class="flex items-center justify-end">
+                                <span style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.4);">→</span>
+                            </div>
                         </div>
                     </a>
 
@@ -422,16 +633,25 @@
                     <a href="guides.html" class="card card-shadow hover-glow-purple" style="padding: 2rem; text-decoration: none; position: relative; overflow: hidden; transition: all 0.5s ease;">
                         <div style="position: relative; z-index: 10;">
                             <div class="flex items-center justify-between mb-4">
-                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-pink glow-pink" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-purple-pink glow-pink animate-pulse-pink" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                                     <span style="font-size: 2rem;">🔞</span>
                                 </div>
                                 <div style="text-align: right;">
-                                    <div class="text-gradient-purple-pink" style="font-size: 1.875rem; font-weight: 900;">8</div>
+                                    <div class="text-gradient-purple-pink" style="font-size: 1.875rem; font-weight: 900;">
+                                        8
+                                    </div>
                                     <div class="text-white/60" style="font-size: 0.875rem;">reviews</div>
                                 </div>
                             </div>
-                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">NSFW</h3>
-                            <p class="text-white/60 mb-4">Adult-oriented AI platforms</p>
+                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">
+                                NSFW Platforms
+                            </h3>
+                            <p class="text-white/60 mb-4">
+                                Adult-oriented AI companions
+                            </p>
+                            <div class="flex items-center justify-end">
+                                <span style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.4);">→</span>
+                            </div>
                         </div>
                     </a>
 
@@ -439,23 +659,32 @@
                     <a href="guides.html" class="card card-shadow hover-glow-purple" style="padding: 2rem; text-decoration: none; position: relative; overflow: hidden; transition: all 0.5s ease;">
                         <div style="position: relative; z-index: 10;">
                             <div class="flex items-center justify-between mb-4">
-                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-neon glow-cyan" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 4rem; height: 4rem;" class="bg-gradient-neon glow-cyan animate-pulse-cyan" style="border-radius: 1rem; display: flex; align-items: center; justify-content: center;">
                                     <span style="font-size: 2rem;">💚</span>
                                 </div>
                                 <div style="text-align: right;">
-                                    <div class="text-gradient-neon" style="font-size: 1.875rem; font-weight: 900;">5</div>
+                                    <div class="text-gradient-neon" style="font-size: 1.875rem; font-weight: 900;">
+                                        5
+                                    </div>
                                     <div class="text-white/60" style="font-size: 0.875rem;">reviews</div>
                                 </div>
                             </div>
-                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">Free Options</h3>
-                            <p class="text-white/60 mb-4">Budget-friendly AI companions</p>
+                            <h3 class="text-white mb-2" style="font-size: 1.5rem; font-weight: bold;">
+                                Free Options
+                            </h3>
+                            <p class="text-white/60 mb-4">
+                                Budget-friendly AI companions
+                            </p>
+                            <div class="flex items-center justify-end">
+                                <span style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.4);">→</span>
+                            </div>
                         </div>
                     </a>
                 </div>
             </section>
 
             <!-- CTA Section -->
-            <section class="mt-20 text-center py-16 px-8" style="background: linear-gradient(135deg, rgba(186, 85, 255, 0.1), transparent, rgba(0, 255, 255, 0.1)); border-radius: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);">
+            <section class="mt-20 text-center py-16 px-8 scroll-animate" style="background: linear-gradient(135deg, rgba(186, 85, 255, 0.1), transparent, rgba(0, 255, 255, 0.1)); border-radius: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);">
                 <div style="max-width: 64rem; margin: 0 auto;">
                     <h2 class="text-gradient-neon mb-6" style="font-size: 3rem; font-weight: 900;">
                         Ready to Find Your AI Companion?
@@ -481,7 +710,7 @@
     <!-- Footer -->
     <footer style="background: rgba(26, 26, 28, 0.8); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); position: relative;">        
         <div class="container py-16" style="position: relative;">
-            <div class="grid gap-12 grid-cols-1 md:grid-cols-2 grid-cols-4">
+            <div class="grid gap-12 lg:grid-cols-4 md:grid-cols-2 grid-cols-1">
                 <!-- Brand Section -->
                 <div>
                     <div class="flex items-center gap-4 mb-6">
@@ -491,63 +720,268 @@
                             </div>
                         </div>
                         <div>
-                            <span class="text-gradient-neon" style="font-size: 1.5rem; font-weight: 900; display: block;">AI Reviews</span>
-                            <span class="text-neon-cyan" style="font-size: 0.875rem; font-weight: 600; margin-top: -0.25rem; display: block;">Premium Guide</span>
+                            <span class="text-gradient-neon" style="font-size: 1.5rem; font-weight: 900; display: block;">
+                                AI Reviews
+                            </span>
+                            <span class="text-neon-cyan" style="font-size: 0.875rem; font-weight: 600; margin-top: -0.25rem; display: block;">
+                                Premium Guide
+                            </span>
                         </div>
                     </div>
                     <p class="text-white/70 mb-6" style="font-size: 0.875rem; line-height: 1.6;">
-                        Your trusted source for honest AI companion reviews.
+                        Your trusted source for honest AI companion reviews. We test and review the latest AI dating apps, 
+                        chatbots, and virtual girlfriend platforms with expert analysis.
                     </p>
                 </div>
 
                 <!-- Quick Links -->
                 <div>
-                    <h3 class="text-gradient-purple-cyan mb-4" style="font-size: 1.125rem; font-weight: bold;">Quick Links</h3>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div style="width: 2rem; height: 2rem;" class="bg-gradient-purple-cyan" style="border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 1rem;">✨</span>
+                        </div>
+                        <h3 class="text-gradient-purple-cyan" style="font-size: 1.125rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Quick Links
+                        </h3>
+                    </div>
                     <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 1rem;"><a href="/" class="text-white/70" style="text-decoration: none;">Homepage</a></li>
-                        <li style="margin-bottom: 1rem;"><a href="reviews.html" class="text-white/70" style="text-decoration: none;">All Reviews</a></li>
-                        <li style="margin-bottom: 1rem;"><a href="comparisons.html" class="text-white/70" style="text-decoration: none;">Comparisons</a></li>
-                        <li style="margin-bottom: 1rem;"><a href="guides.html" class="text-white/70" style="text-decoration: none;">Guides</a></li>
+                        <li style="margin-bottom: 1rem;">
+                            <a href="/" class="text-white/70 hover:text-neon-cyan" style="text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.3s ease;">
+                                Homepage
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <a href="reviews.html" class="text-white/70 hover:text-neon-cyan" style="text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.3s ease;">
+                                All Reviews
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <a href="comparisons.html" class="text-white/70 hover:text-neon-cyan" style="text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.3s ease;">
+                                Comparisons
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <a href="guides.html" class="text-white/70 hover:text-neon-cyan" style="text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.3s ease;">
+                                Guides & Tips
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
                 <!-- Top Reviews -->
                 <div>
-                    <h3 class="text-gradient-cyan-pink mb-4" style="font-size: 1.125rem; font-weight: bold;">Top Reviews</h3>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div style="width: 2rem; height: 2rem;" class="bg-gradient-cyan-pink" style="border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 1rem;">👑</span>
+                        </div>
+                        <h3 class="text-gradient-cyan-pink" style="font-size: 1.125rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Top Reviews
+                        </h3>
+                    </div>
                     <ul style="list-style: none; padding: 0;">
                         <li style="margin-bottom: 1rem;">
-                            <a href="lovescape-review.html" class="text-white/70" style="text-decoration: none;">Lovescape (4.8★)</a>
+                            <a href="lovescape-review.html" style="display: flex; align-items: center; justify-between; padding: 0.75rem; border-radius: 0.75rem; text-decoration: none; border: 1px solid transparent; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(186, 85, 255, 0.1)'; this.style.borderColor='rgba(186, 85, 255, 0.3)'" onmouseout="this.style.background='transparent'; this.style.borderColor='transparent'">
+                                <div>
+                                    <span class="text-white" style="font-size: 0.875rem; font-weight: 600;">
+                                        Lovescape
+                                    </span>
+                                    <div class="text-white/50" style="font-size: 0.75rem;">
+                                        AI Girlfriend
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="badge text-neon-cyan" style="background: rgba(0, 255, 255, 0.2); font-size: 0.75rem; font-weight: bold;">
+                                        4.8★
+                                    </span>
+                                </div>
+                            </a>
                         </li>
                         <li style="margin-bottom: 1rem;">
-                            <a href="crushon-ai-review.html" class="text-white/70" style="text-decoration: none;">CrushOn.AI (4.5★)</a>
+                            <a href="crushon-ai-review.html" style="display: flex; align-items: center; justify-between; padding: 0.75rem; border-radius: 0.75rem; text-decoration: none; border: 1px solid transparent; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 85, 255, 0.1)'; this.style.borderColor='rgba(255, 85, 255, 0.3)'" onmouseout="this.style.background='transparent'; this.style.borderColor='transparent'">
+                                <div>
+                                    <span class="text-white" style="font-size: 0.875rem; font-weight: 600;">
+                                        CrushOn.AI
+                                    </span>
+                                    <div class="text-white/50" style="font-size: 0.75rem;">
+                                        NSFW Platform
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="badge text-neon-pink" style="background: rgba(255, 85, 255, 0.2); font-size: 0.75rem; font-weight: bold;">
+                                        4.5★
+                                    </span>
+                                </div>
+                            </a>
                         </li>
                         <li style="margin-bottom: 1rem;">
-                            <a href="replika-ai-review.html" class="text-white/70" style="text-decoration: none;">Replika AI (4.2★)</a>
+                            <a href="replika-ai-review.html" style="display: flex; align-items: center; justify-between; padding: 0.75rem; border-radius: 0.75rem; text-decoration: none; border: 1px solid transparent; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0, 255, 255, 0.1)'; this.style.borderColor='rgba(0, 255, 255, 0.3)'" onmouseout="this.style.background='transparent'; this.style.borderColor='transparent'">
+                                <div>
+                                    <span class="text-white" style="font-size: 0.875rem; font-weight: 600;">
+                                        Replika AI
+                                    </span>
+                                    <div class="text-white/50" style="font-size: 0.75rem;">
+                                        AI Companion
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="badge text-neon-cyan" style="background: rgba(0, 255, 255, 0.2); font-size: 0.75rem; font-weight: bold;">
+                                        4.2★
+                                    </span>
+                                </div>
+                            </a>
                         </li>
                     </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div style="width: 2rem; height: 2rem;" class="bg-gradient-neon animate-pulse-neon" style="border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 1rem;">📧</span>
+                        </div>
+                        <h3 class="text-gradient-neon" style="font-size: 1.125rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Newsletter
+                        </h3>
+                    </div>
+                    <p class="text-white/70 mb-6" style="font-size: 0.875rem; line-height: 1.6;">
+                        Get the latest AI companion reviews and guides delivered to your inbox.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <input type="email" placeholder="Your email" style="padding: 0.75rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; color: white; font-size: 0.875rem;" class="newsletter-input">
+                        <button class="btn-premium" style="padding: 0.75rem 1.5rem;">
+                            <span style="margin-right: 0.5rem;">📧</span>
+                            Subscribe
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center;">
                 <p class="text-white/50" style="font-size: 0.875rem;">
-                    © 2025 AI Reviews. All rights reserved.
+                    © 2025 AI Reviews. All rights reserved. | 
+                    <a href="about.html" class="text-neon-cyan hover:text-neon-pink" style="text-decoration: none; transition: color 0.3s ease;">Privacy Policy</a> | 
+                    <a href="about.html" class="text-neon-cyan hover:text-neon-pink" style="text-decoration: none; transition: color 0.3s ease;">Terms of Service</a>
                 </p>
             </div>
         </div>
     </footer>
 
-    <!-- Минимальный JS только для мобильного меню -->
+    <!-- Modern JavaScript for interactions -->
     <script>
-        // Простое мобильное меню
+        // Modern static site JavaScript
         document.addEventListener('DOMContentLoaded', function() {
-            const menuBtn = document.querySelector('.mobile-menu-button');
-            const mobileMenu = document.querySelector('.mobile-menu');
+            // Remove loading class
+            document.body.classList.remove('loading');
             
-            if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', function() {
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all scroll-animate elements
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
                     mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
                 });
             }
+            
+            // Filter functionality for review cards
+            const filterButtons = document.querySelectorAll('.filter-button');
+            const reviewCards = document.querySelectorAll('.review-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Filter cards with smooth transitions
+                    reviewCards.forEach(card => {
+                        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+                        const price = (card.getAttribute('data-price') || '').toLowerCase();
+                        
+                        let shouldShow = false;
+                        
+                        if (filter === 'all') {
+                            shouldShow = true;
+                        } else if (filter === 'nsfw') {
+                            shouldShow = tags.includes('nsfw');
+                        } else if (filter === 'free') {
+                            shouldShow = price.includes('free') || tags.includes('free');
+                        } else if (filter === 'premium') {
+                            shouldShow = price.includes('$') || tags.includes('premium');
+                        }
+                        
+                        // Smooth show/hide animation
+                        if (shouldShow) {
+                            card.style.display = 'block';
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(-20px)';
+                            
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add interactive hover effects to cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            console.log('AI Reviews website loaded successfully! 🚀');
         });
     </script>
 </body>
